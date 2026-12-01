@@ -1,7 +1,7 @@
 struct SEGTREE{
     int n;
-    vector<ll> a, tree, lazy;
-    SEGTREE(vector<ll> &x){
+    vector<long long> a, tree, lazy;
+    SEGTREE(vector<long long> &x){
         this->n = x.size();
         this->a = x;
         tree.assign(4 * n + 1, 0);
@@ -28,7 +28,7 @@ struct SEGTREE{
         build((i << 1) + 2, mid + 1, hi);
         tree[i] = tree[(i << 1) + 1] + tree[(i << 1) + 2];
     }
-    void update(int i, int lo, int hi, int ql, int qr, ll val){
+    void update(int i, int lo, int hi, int ql, int qr, long long val){
         push(i, lo, hi);
         if(ql > hi || qr < lo){
             return;
@@ -43,7 +43,7 @@ struct SEGTREE{
         update((i << 1) + 2, mid + 1, hi, ql, qr, val);
         tree[i] = tree[(i << 1) + 1] + tree[(i << 1) + 2];
     }
-    ll query(int i, int lo, int hi, int ql, int qr){
+    long long query(int i, int lo, int hi, int ql, int qr){
         push(i, lo, hi);
         if(ql > hi || qr < lo){
             return 0;
@@ -52,8 +52,8 @@ struct SEGTREE{
             return tree[i];
         }
         int mid = (lo + hi) >> 1;
-        ll left = query((i << 1) + 1, lo, mid, ql, qr);
-        ll right = query((i << 1) + 2, mid + 1, hi, ql, qr);
+        long long left = query((i << 1) + 1, lo, mid, ql, qr);
+        long long right = query((i << 1) + 2, mid + 1, hi, ql, qr);
         return left + right;
     }
 };
